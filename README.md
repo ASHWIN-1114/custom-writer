@@ -9,7 +9,7 @@
 [![Download](https://img.shields.io/github/v/release/ASHWIN-1114/custom-writer?label=download&color=ffcc00)](https://github.com/ASHWIN-1114/custom-writer/releases/latest)
 ![Windows](https://img.shields.io/badge/platform-Windows-0078D6?logo=windows&logoColor=white)
 ![FANUC](https://img.shields.io/badge/robot-FANUC-FFCC00)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Python](https://img.shields.io/badge/built%20with-Python%20%7C%20Qt-3776AB?logo=python&logoColor=white)
 
 <img src="docs/images/app-text.png" alt="Custom Writer main window" width="900">
 
@@ -21,8 +21,8 @@ Custom Writer is a Windows app for laying out text and simple drawings on a shee
 
 <table>
 <tr>
-<td width="50%" align="center"><b>The robot's toolpath</b><br><sub>Pen-down strokes in blue, moves in the air in orange</sub><br><br><img src="docs/images/toolpath.gif" alt="Animated toolpath" width="100%"></td>
-<td width="50%" align="center"><b>The result on paper</b><br><sub>Rendered from the generated program</sub><br><br><img src="docs/images/robot-output.png" alt="What the robot draws" width="100%"></td>
+<td width="50%" align="center"><b>Simulated robot run</b><br><sub>Replayed line by line from the generated program <a href="examples/CUSTOM_WR.ls"><code>CUSTOM_WR.ls</code></a></sub><br><br><img src="docs/images/toolpath.gif" alt="Simulated robot run" width="100%"></td>
+<td width="50%" align="center"><b>The result on paper</b><br><sub>Every pen-down move of the same program</sub><br><br><img src="docs/images/robot-output.png" alt="What the robot draws" width="100%"></td>
 </tr>
 </table>
 
@@ -73,17 +73,9 @@ flowchart LR
 5. **Controller:** copy the `.tp` file to a USB stick and load it on the robot controller.
 6. **Run:** run the program. The robot draws your design with the pen.
 
-## 📚 Guides
+## 🔧 Under the hood
 
-| Guide | What's in it |
-|---|---|
-| [User Guide](docs/USER_GUIDE.md) | Every panel, tool and setting in the app |
-| [Robot Setup](docs/ROBOT_SETUP.md) | Setting up the pen and frames, converting in ROBOGUIDE, running safely, troubleshooting |
-
-## ⚠️ Safety
-
-Industrial robots are dangerous. Always test new programs in **T1 mode** at reduced speed, with the pen raised above the sheet, and keep clear of the working area. The software is provided as is, without warranty.
-
-## 📄 License
-
-[MIT](LICENSE)
+- **Desktop app** in Python with PySide6 (Qt), packaged into a single `.exe` with PyInstaller
+- **Single-stroke vector font** designed for pen drawing, plus the Ramer–Douglas–Peucker algorithm to reduce freehand strokes to fewer points
+- **Motion planning** into FANUC moves: joint (`J`), linear (`L`), arc (`A`) and circle (`C`), with `FINE` or `CNT100` chosen from the corner angle
+- **Toolpath simulator** that reads the `.ls` program back and replays it (the animation above)
