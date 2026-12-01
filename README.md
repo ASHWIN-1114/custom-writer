@@ -6,8 +6,8 @@
 
 **Turn text and sketches into FANUC robot programs that draw them with a pen.**
 
-[![Build](https://github.com/OWNER/custom-writer/actions/workflows/build.yml/badge.svg)](https://github.com/OWNER/custom-writer/actions/workflows/build.yml)
-[![Release](https://img.shields.io/github/v/release/OWNER/custom-writer?color=ffcc00)](https://github.com/OWNER/custom-writer/releases/latest)
+[![Build](https://github.com/ASHWIN-1114/custom-writer/actions/workflows/build.yml/badge.svg)](https://github.com/ASHWIN-1114/custom-writer/actions/workflows/build.yml)
+[![Release](https://img.shields.io/github/v/release/ASHWIN-1114/custom-writer?color=ffcc00)](https://github.com/ASHWIN-1114/custom-writer/releases/latest)
 ![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![PySide6](https://img.shields.io/badge/GUI-PySide6%20(Qt%206)-41CD52?logo=qt&logoColor=white)
 ![FANUC](https://img.shields.io/badge/robot-FANUC%20TP%20(.ls)-FFCC00)
@@ -51,11 +51,11 @@ Custom Writer is a Windows desktop app for laying out text and simple drawings o
 ## 🚀 Quick start
 
 ### Option A: download the app
-Get **`Custom_Writer.exe`** from the [latest release](https://github.com/OWNER/custom-writer/releases/latest) and run it. No installation is needed.
+Get **`Custom_Writer.exe`** from the [latest release](https://github.com/ASHWIN-1114/custom-writer/releases/latest) and run it. No installation is needed.
 
 ### Option B: run from source
 ```bash
-git clone https://github.com/OWNER/custom-writer.git
+git clone https://github.com/ASHWIN-1114/custom-writer.git
 cd custom-writer
 pip install -r requirements.txt
 python src/main.py
