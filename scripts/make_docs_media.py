@@ -165,11 +165,6 @@ def main():
     w.lbl_status.setText("X: 96.4  Y: 81.2")
     screenshot(app, w, "app-sketch.png")
 
-    w.btn_blue.click()
-    w.select_stroke("circle")
-    screenshot(app, w, "app-blue.png")
-    w.btn_blue.click()
-
     render_toolpath(stroke_polylines(w))
 
 

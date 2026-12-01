@@ -26,12 +26,18 @@ Enter its number in the app (default UF 8). The app's X/Y coordinates are then e
 
 **Orientation:** every point is written with `W = P = R = 0` and configuration `N U T, 0, 0, 0`. Before the first run, jog to `P[1]` in T1 and check that the pen is perpendicular to the sheet at that orientation. If it isn't, re-teach the frames or adjust the tool frame so it is.
 
-## 4. Load the program
+## 4. Convert the program in ROBOGUIDE and load it
 
-Custom Writer saves **ASCII TP files** (`.ls`). You can load them in one of two ways:
+Custom Writer saves the program as a **`.ls` file**, a readable text version of a FANUC program. The controller runs the binary **`.tp`** format, so convert it first in **FANUC ROBOGUIDE**:
 
-- **ASCII Upload option** on the controller: copy the `.ls` file to USB (`UD1:`) or over FTP and load it from the file menu.
-- **ROBOGUIDE / WinOLPC:** convert the `.ls` file to `.tp` on a PC, then load the `.tp` file.
+1. Open your ROBOGUIDE workcell, using the same robot model as the real one.
+2. Load the `.ls` file into the virtual robot's programs. ROBOGUIDE converts it to a TP program, which then appears in the virtual teach pendant's program list.
+3. Optional but recommended: run it in ROBOGUIDE first to check reach and the drawing path.
+4. Save or export the program as **`<NAME>.tp`**, for example from the virtual controller's file menu, or by copying it from the workcell's robot folder.
+5. Copy the `.tp` file to a USB stick.
+6. On the real teach pendant, go to **MENU → FILE**, select the USB device (`UD1:`), and **Load** the `.tp` file.
+
+> If your controller has the *ASCII Upload* option, it can load the `.ls` file directly and you can skip ROBOGUIDE.
 
 ## 5. What the program does
 

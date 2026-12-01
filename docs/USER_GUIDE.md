@@ -72,8 +72,6 @@ Freehand strokes are simplified with the Ramer–Douglas–Peucker algorithm bef
 
 ## 3. Global Machine Settings
 
-![Blue mode with a circle selected](images/app-blue.png)
-
 | Setting | Meaning | Default |
 |---|---|---|
 | **Paper (X / Y)** | Sheet size in mm. The robot traces this outline before drawing. | 250 × 200 |

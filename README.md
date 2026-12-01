@@ -44,9 +44,10 @@ Custom Writer is a Windows desktop app for laying out text and simple drawings o
 - 🏁 **Smart blending:** `CNT100` through smooth joins, `FINE` on sharp corners
 - ⬇️ **Two-speed plunge:** fast to 0.3 mm above the sheet, then slow onto it
 
-| Sketch tools and smoothing | Blue mode |
-|:---:|:---:|
-| <img src="docs/images/app-sketch.png" alt="Sketch tools" width="100%"> | <img src="docs/images/app-blue.png" alt="Blue mode" width="100%"> |
+<p align="center">
+<img src="docs/images/app-sketch.png" alt="Sketch tools with a freehand stroke selected" width="900"><br>
+<sub>Sketch tools: a freehand stroke is selected, with its smoothing slider on the left</sub>
+</p>
 
 ## 🚀 Quick start
 
@@ -61,33 +62,27 @@ pip install -r requirements.txt
 python src/main.py
 ```
 
-Then:
-1. Type your text and draw your sketch.
-2. Click **GENERATE & SAVE PROGRAM**.
-3. Load the `.ls` file onto the robot. See [Robot Setup](docs/ROBOT_SETUP.md).
+Then follow the steps in **How it works** below.
 
 ## ⚙️ How it works
 
 ```mermaid
 flowchart LR
-    A([Text blocks<br/>+ sketches]) --> B[Layout in mm<br/>vector font · RDP]
-    B --> C[Motion planning<br/>J / L / A / C moves<br/>FINE vs CNT100]
-    C --> D[(PROGRAM.ls)]
-    D --> E[FANUC controller]
-    E --> F([✎ Pen on paper])
+    A["✏️ Design<br/>text + drawings"] --> B["📍 Points<br/>converted to robot<br/>positions in mm"]
+    B --> C["📄 .ls file<br/>points + moves<br/>written as a program"]
+    C --> D["🖥️ ROBOGUIDE<br/>load .ls<br/>save as .tp"]
+    D --> E["💾 Controller<br/>load .tp<br/>via USB"]
+    E --> F["🤖 Run<br/>robot draws"]
 ```
 
-Every change in the app rebuilds the program, so the preview always matches what gets saved. An excerpt from [`examples/CUSTOM_WR.ls`](examples/CUSTOM_WR.ls):
+1. **Design:** type text and draw sketches in Custom Writer.
+2. **Points:** the app turns every letter and line into a sequence of points on the sheet, in millimetres.
+3. **.ls file:** click **GENERATE & SAVE PROGRAM**. The points and the robot moves between them are hard-coded into a FANUC program file (`.ls`).
+4. **ROBOGUIDE:** load the `.ls` file into FANUC ROBOGUIDE and save it as a `.tp` file, the format the controller runs.
+5. **Controller:** copy the `.tp` file to a USB stick and load it on the robot controller.
+6. **Run:** run the program. The robot draws your design with the pen.
 
-```text
-  11:  ! Trace Outline ;
-  12:  J P[1] 30% FINE Offset,PR[10] ;
-  17:  PAUSE ;
-  18:  ! Text Block ;
-  20:  L P[7] 500mm/sec FINE Offset,PR[10] ;   ! fast approach
-  21:  L P[8] 50mm/sec FINE Offset,PR[10] ;    ! slow plunge
-  22:  L P[9] 250mm/sec FINE Offset,PR[10] ;   ! draw
-```
+Step-by-step robot instructions are in [Robot Setup](docs/ROBOT_SETUP.md).
 
 ## 📚 Documentation
 
@@ -114,16 +109,18 @@ custom-writer/
 └── .github/workflows/       # CI: tests, .exe build, release upload
 ```
 
-## 🛠️ Development
+## 🛠️ For developers
 
-```bash
-pip install -r requirements-dev.txt
-pytest                           # run the tests
-scripts\build_exe.bat            # build dist\Custom_Writer.exe
-python scripts/make_docs_media.py   # refresh docs/images
-```
+Only needed if you want to change the code. To just use the app, download the .exe above.
 
-Pushing a tag such as `v1.0.1` makes GitHub Actions build the .exe and attach it to a release.
+| Command | What it does |
+|---|---|
+| `pip install -r requirements-dev.txt` | Installs the extra tools below (pytest, PyInstaller, Pillow) |
+| `pytest` | Runs the automatic tests that check the generated programs are correct |
+| `scripts\build_exe.bat` | Packages the app into a single `dist\Custom_Writer.exe` |
+| `python scripts/make_docs_media.py` | Re-takes the screenshots and the GIF on this page |
+
+Every push to GitHub runs the tests and builds the .exe automatically (the **Build** badge at the top shows the result). Pushing a version tag such as `v1.0.1` also publishes a new release with the .exe attached.
 
 ## ⚠️ Safety
 
