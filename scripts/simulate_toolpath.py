@@ -8,7 +8,6 @@ shows the current program line, pen height and an estimated run time.
     python scripts/simulate_toolpath.py examples/CUSTOM_WR.ls docs/images/toolpath.gif
 """
 import math
-import os
 import re
 import sys
 

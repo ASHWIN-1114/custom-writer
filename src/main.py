@@ -1,4 +1,3 @@
-import fanuc_writer
 import sys
 import os
 import uuid
@@ -9,13 +8,14 @@ from PySide6.QtWidgets import (QApplication, QGraphicsItem, QMainWindow, QStyle,
                                QGraphicsView, QGraphicsScene, QGraphicsPathItem,
                                QFormLayout, QGroupBox, QTextEdit, QFileDialog,
                                QMessageBox, QGraphicsItemGroup, QGraphicsRectItem,
-                               QButtonGroup, QListWidget, QAbstractItemView, QSlider, QToolBar, QGraphicsEllipseItem)
+                               QButtonGroup, QListWidget, QAbstractItemView, QSlider, QGraphicsEllipseItem)
 from PySide6.QtGui import QPainterPath, QPen, QColor, QBrush, QPainter, QIcon, QResizeEvent
-from PySide6.QtCore import Qt, QPointF, QTimer, QRectF
+from PySide6.QtCore import Qt, QTimer
 from fanuc_writer import FanucProgramGenerator
 
-# Works both from source and inside a PyInstaller .exe (assets are bundled next to this file)
-ICON_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "pen_icon.png")
+# In the .exe, PyInstaller unpacks bundled files to sys._MEIPASS; from source, assets/ is next to src/
+BASE_DIR = getattr(sys, "_MEIPASS", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ICON_PATH = os.path.join(BASE_DIR, "assets", "pen_icon.png")
 
 
 class NoScrollDoubleSpinBox(QDoubleSpinBox):

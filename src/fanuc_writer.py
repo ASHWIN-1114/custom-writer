@@ -1,7 +1,6 @@
 """FANUC TP program generator for Custom Writer: vector font, path planning and .ls output."""
 import datetime
 import math
-import sys
 
 def point_line_distance(point, start, end):
     """Perpendicular distance (mm) from point to the line through start and end."""

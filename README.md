@@ -17,65 +17,77 @@
 
 ---
 
-Custom Writer is a Windows app for laying out text and simple drawings on a sheet. It turns them into a **FANUC robot program** that makes an industrial robot draw your design with a pen or marker. Each move is planned for smooth, clean strokes.
+Custom Writer is a Windows app for laying out text and simple drawings on a sheet. It turns them into a **FANUC robot program** that makes an industrial robot draw the design with a pen or marker.
 
 <table>
 <tr>
-<td width="50%" align="center"><b>Simulated robot run</b><br><sub>Replayed line by line from the generated program <a href="examples/CUSTOM_WR.ls"><code>CUSTOM_WR.ls</code></a></sub><br><br><img src="docs/images/toolpath.gif" alt="Simulated robot run" width="100%"></td>
-<td width="50%" align="center"><b>The result on paper</b><br><sub>Every pen-down move of the same program</sub><br><br><img src="docs/images/robot-output.png" alt="What the robot draws" width="100%"></td>
+<td width="50%" align="center"><b>Simulated robot run</b><br><sub>Generated program <a href="examples/CUSTOM_WR.ls"><code>CUSTOM_WR.ls</code></a></sub><br><br><img src="docs/images/toolpath.gif" alt="Simulated robot run" width="100%"></td>
+<td width="50%" align="center"><b>Result on paper</b><br><sub>All pen-down moves of the same program</sub><br><br><img src="docs/images/robot-output.png" alt="Drawn result" width="100%"></td>
 </tr>
 </table>
 
-## ✨ Features
+## Features
 
 **Design**
-- 🔤 **Multiple text blocks**, each with its own position, letter size, spacing and alignment
-- ✏️ **Sketch tools:** freehand pen, line, arc, circle, eraser, undo
-- 🧲 **Snapping** to join shapes precisely
-- 〰️ **Adjustable smoothing** for freehand strokes
-- 🖱️ **Drag and drop** to move any block or shape. Everything is shown live in millimetres.
+- Multiple text blocks, each with its own position, letter size, spacing and alignment
+- Sketch tools: freehand pen, line, arc, circle, eraser, undo
+- Snapping to join shapes precisely
+- Adjustable smoothing for freehand strokes
+- Drag and drop to move any block or shape, with a live preview in millimetres
 
 **Robot program**
-- 🛡️ **Safety trace:** the robot first traces the sheet outline in the air, then pauses so you can check alignment
-- 🎚️ **Live pen pressure:** press harder or lighter while it draws, by changing one register (`R[10]`)
-- ⭕ **Smooth curves:** round letters, arcs and circles use the robot's real circular moves
-- 🏁 **Clean corners:** smooth joins flow continuously, sharp corners stop exactly
-- ⬇️ **Gentle plunge:** fast down to just above the sheet, then slow onto it
+- Safety trace: the robot first traces the sheet outline in the air, then pauses so the alignment can be checked
+- Live pen pressure: the pen height can be adjusted while it draws by changing one register (`R[10]`)
+- Smooth curves: round letters, arcs and circles use the robot's circular moves
+- Clean corners: smooth joins are blended, sharp corners stop exactly
+- Two-speed plunge: fast down to just above the sheet, then slowly onto it
 
 <p align="center">
 <img src="docs/images/app-sketch.png" alt="Sketch tools with a freehand stroke selected" width="900"><br>
 <sub>Sketch tools: a freehand stroke is selected, with its smoothing slider on the left</sub>
 </p>
 
-## 📥 Download
+## Download
 
-1. Go to the [**latest release**](https://github.com/ASHWIN-1114/custom-writer/releases/latest).
-2. Download **`Custom_Writer.exe`**.
+1. Go to the [latest release](https://github.com/ASHWIN-1114/custom-writer/releases/latest).
+2. Download `Custom_Writer.exe`.
 3. Double-click it to run. Nothing needs to be installed.
 
 > Windows may show a *"Windows protected your PC"* warning because the app isn't code-signed. Click **More info → Run anyway**.
 
-## ⚙️ How it works
+## How it works
 
 ```mermaid
 flowchart LR
-    A["✏️ Design<br/>text + drawings"] --> B["📍 Points<br/>converted to robot<br/>positions in mm"]
-    B --> C["📄 .ls file<br/>points + moves<br/>written as a program"]
-    C --> D["🖥️ ROBOGUIDE<br/>load .ls<br/>save as .tp"]
-    D --> E["💾 Controller<br/>load .tp<br/>via USB"]
-    E --> F["🤖 Run<br/>robot draws"]
+    A["Design<br/>text + drawings"] --> B["Points<br/>positions on the<br/>sheet in mm"]
+    B --> C[".ls file<br/>points + moves<br/>written as a program"]
+    C --> D["ROBOGUIDE<br/>load .ls<br/>save as .tp"]
+    D --> E["Controller<br/>load .tp<br/>via USB"]
+    E --> F["Run<br/>robot draws"]
 ```
 
 1. **Design:** type text and draw sketches in Custom Writer.
-2. **Points:** the app turns every letter and line into a sequence of points on the sheet, in millimetres.
-3. **.ls file:** click **GENERATE & SAVE PROGRAM**. The points and the robot moves between them are hard-coded into a FANUC program file (`.ls`).
-4. **ROBOGUIDE:** load the `.ls` file into FANUC ROBOGUIDE and save it as a `.tp` file, the format the controller runs.
-5. **Controller:** copy the `.tp` file to a USB stick and load it on the robot controller.
-6. **Run:** run the program. The robot draws your design with the pen.
+2. **Points:** every letter and line is converted into a sequence of points on the sheet, in millimetres.
+3. **.ls file:** **GENERATE & SAVE PROGRAM** writes the points and the robot moves between them into a FANUC program file (`.ls`).
+4. **ROBOGUIDE:** the `.ls` file is loaded into FANUC ROBOGUIDE and saved as a `.tp` file, the format the controller runs.
+5. **Controller:** the `.tp` file is copied to a USB stick and loaded on the robot controller.
+6. **Run:** the robot draws the design.
 
-## 🔧 Under the hood
+## Under the hood
 
-- **Desktop app** in Python with PySide6 (Qt), packaged into a single `.exe` with PyInstaller
-- **Single-stroke vector font** designed for pen drawing, plus the Ramer–Douglas–Peucker algorithm to reduce freehand strokes to fewer points
-- **Motion planning** into FANUC moves: joint (`J`), linear (`L`), arc (`A`) and circle (`C`), with `FINE` or `CNT100` chosen from the corner angle
-- **Toolpath simulator** that reads the `.ls` program back and replays it (the animation above)
+**User interface**
+- Python with PySide6 (Qt): an interactive canvas (`QGraphicsScene`) with drag and drop and a live preview that is rebuilt on every change
+- Packaged into a single Windows `.exe` with PyInstaller
+
+**From design to points**
+- Custom single-stroke font: each character is defined as lines, arcs and circles inside a 0–1 letter box, then scaled to the chosen letter size and placed by spacing and alignment
+- Sketch geometry: lines, circles and three-point arcs (the circle through start, middle and end point)
+- Freehand strokes are simplified with the Ramer–Douglas–Peucker algorithm, which removes points that lie within a set distance of a straight line
+- Coordinate conversion from screen pixels (Y down) to sheet millimetres (Y up), matching the robot's user frame
+
+**From points to the robot program**
+- Every stroke becomes: joint move above the start, fast approach, slow plunge, drawing moves, lift
+- Linear (`L`) moves for lines, arc (`A`) moves for arcs and circle (`C`) moves for circles
+- `FINE` or `CNT100` termination chosen from the angle between consecutive segments
+- Pen height offset through a position register (`Offset,PR[10]`) that is set from a data register (`R[10]`) at runtime
+- Output as a FANUC ASCII program: numbered instructions (`/MN`) and taught positions (`/POS`)
