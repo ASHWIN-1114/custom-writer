@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# PyInstaller output (publish the .exe through GitHub Releases, not git)
+build/
+dist/
+*.exe
+
+# Generated robot programs (the one in examples/ is kept on purpose)
+*.ls
+!examples/*.ls
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
