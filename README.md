@@ -19,6 +19,13 @@
 
 Custom Writer is a Windows app for laying out text and simple drawings on a sheet. It turns them into a **FANUC robot program** that makes an industrial robot draw the design with a pen or marker.
 
+### ▶ See it run on a robot
+
+<p align="center">
+<a href="assets/roboguide-run.mp4"><img src="assets/roboguide-run.png" alt="Video: FANUC ROBOGUIDE running the generated program" width="900"></a><br>
+<sub>The demo program running on a simulated FANUC ER-4iA in ROBOGUIDE. The teach pendant shows each program line as it executes. <a href="assets/roboguide-run.mp4"><b>Watch the full video (3 min)</b></a></sub>
+</p>
+
 <table>
 <tr>
 <td width="50%" align="center"><b>Simulated robot run</b><br><sub>Generated program <a href="demo/CUSTOM_WR.ls"><code>CUSTOM_WR.ls</code></a></sub><br><br><img src="assets/toolpath.gif" alt="Simulated robot run" width="100%"></td>
