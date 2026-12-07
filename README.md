@@ -26,6 +26,11 @@ Custom Writer is a Windows app for laying out text and simple drawings on a shee
 </tr>
 </table>
 
+<p align="center">
+<img src="assets/roboguide.png" alt="Generated program loaded in FANUC ROBOGUIDE" width="900"><br>
+<sub>The same program loaded in FANUC ROBOGUIDE on an ER-4iA robot, showing every taught point in user frame 8</sub>
+</p>
+
 ## Features
 
 **Design**
