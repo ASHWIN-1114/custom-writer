@@ -13,8 +13,8 @@ from PySide6.QtGui import QPainterPath, QPen, QColor, QBrush, QPainter, QIcon, Q
 from PySide6.QtCore import Qt, QTimer
 from fanuc_writer import FanucProgramGenerator
 
-# In the .exe, PyInstaller unpacks bundled files to sys._MEIPASS; from source, assets/ is next to src/
-BASE_DIR = getattr(sys, "_MEIPASS", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# In the .exe, PyInstaller unpacks bundled files to sys._MEIPASS; from source, assets/ is next to this file
+BASE_DIR = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 ICON_PATH = os.path.join(BASE_DIR, "assets", "pen_icon.png")
 
 

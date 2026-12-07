@@ -11,7 +11,7 @@
 ![FANUC](https://img.shields.io/badge/robot-FANUC-FFCC00)
 ![Python](https://img.shields.io/badge/built%20with-Python%20%7C%20Qt-3776AB?logo=python&logoColor=white)
 
-<img src="docs/images/app-text.png" alt="Custom Writer main window" width="900">
+<img src="assets/app-text.png" alt="Custom Writer main window" width="900">
 
 </div>
 
@@ -21,8 +21,8 @@ Custom Writer is a Windows app for laying out text and simple drawings on a shee
 
 <table>
 <tr>
-<td width="50%" align="center"><b>Simulated robot run</b><br><sub>Generated program <a href="examples/CUSTOM_WR.ls"><code>CUSTOM_WR.ls</code></a></sub><br><br><img src="docs/images/toolpath.gif" alt="Simulated robot run" width="100%"></td>
-<td width="50%" align="center"><b>Result on paper</b><br><sub>All pen-down moves of the same program</sub><br><br><img src="docs/images/robot-output.png" alt="Drawn result" width="100%"></td>
+<td width="50%" align="center"><b>Simulated robot run</b><br><sub>Generated program <a href="demo/CUSTOM_WR.ls"><code>CUSTOM_WR.ls</code></a></sub><br><br><img src="assets/toolpath.gif" alt="Simulated robot run" width="100%"></td>
+<td width="50%" align="center"><b>Result on paper</b><br><sub>All pen-down moves of the same program</sub><br><br><img src="assets/robot-output.png" alt="Drawn result" width="100%"></td>
 </tr>
 </table>
 
@@ -43,7 +43,7 @@ Custom Writer is a Windows app for laying out text and simple drawings on a shee
 - Two-speed plunge: fast down to just above the sheet, then slowly onto it
 
 <p align="center">
-<img src="docs/images/app-sketch.png" alt="Sketch tools with a freehand stroke selected" width="900"><br>
+<img src="assets/app-sketch.png" alt="Sketch tools with a freehand stroke selected" width="900"><br>
 <sub>Sketch tools: a freehand stroke is selected, with its smoothing slider on the left</sub>
 </p>
 
