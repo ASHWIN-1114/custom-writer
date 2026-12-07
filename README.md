@@ -1,7 +1,3 @@
-
-
-https://github.com/user-attachments/assets/24ba3e1d-d115-4bdc-b677-7de43383bdc1
-
 <div align="center">
 
 <img src="assets/pen_icon.png" alt="" width="96">
@@ -25,10 +21,9 @@ Custom Writer is a Windows app for laying out text and simple drawings on a shee
 
 ### ▶ See it run on a robot
 
-<p align="center">
-<a href="https://github.com/ASHWIN-1114/custom-writer/raw/main/assets/roboguide-run.mp4"><img src="assets/roboguide-run.png" alt="Video: FANUC ROBOGUIDE running the generated program" width="900"></a><br>
-<sub>The demo program running on a simulated FANUC ER-4iA in ROBOGUIDE. The teach pendant shows each program line as it executes. <a href="https://github.com/ASHWIN-1114/custom-writer/raw/main/assets/roboguide-run.mp4"><b>Download the full video (3 min, 5 MB)</b></a></sub>
-</p>
+https://github.com/user-attachments/assets/24ba3e1d-d115-4bdc-b677-7de43383bdc1
+
+<sub>The demo program running on a simulated FANUC ER-4iA in ROBOGUIDE. The teach pendant shows each program line as it executes.</sub>
 
 <table>
 <tr>
